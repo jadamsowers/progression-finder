@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Progression Finder</title>
+  <meta name="description" content="Chord voicings for nine common progressions in every key, across the neck.">
+  <meta name="theme-color" content="#fffdf9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Progressions">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>try { if (localStorage.getItem('pf-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/>
+        <g stroke="var(--accent-ink)" stroke-width="1.6"><path d="M10 8v16M14 8v16M18 8v16M22 8v16"/><path d="M8 12h16M8 17h16" opacity=".55"/></g>
+        <circle cx="14" cy="14.5" r="2.4" fill="var(--accent-ink)"/><circle cx="22" cy="19.5" r="2.4" fill="var(--accent-ink)"/>
+      </svg>
+      <h1>Progression Finder</h1>
+    </div>
+    <div class="settings">
+      <label class="seg-label" for="display">Dots</label>
+      <div class="seg" id="display" role="radiogroup" aria-label="Dot labels">
+        <button role="radio" data-v="dots">Plain</button>
+        <button role="radio" data-v="notes">Notes</button>
+        <button role="radio" data-v="intervals">Intervals</button>
+      </div>
+      <div class="seg" id="accidental" role="radiogroup" aria-label="Accidentals">
+        <button role="radio" data-v="auto" title="Spell sharps or flats to suit the key">Auto</button>
+        <button role="radio" data-v="sharp">♯</button>
+        <button role="radio" data-v="flat">♭</button>
+      </div>
+    </div>
+    <button class="theme-btn" id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Choose a progression">
+      <div class="pickers">
+        <label><span class="field-label">Progression</span><select id="prog-sel"></select></label>
+        <label><span class="field-label">Key</span><select id="key-sel"></select></label>
+      </div>
+      <div class="field prog-field">
+        <span class="field-label">Progression</span>
+        <div class="progs" id="progs"></div>
+      </div>
+      <div class="field key-field">
+        <span class="field-label">Key</span>
+        <div class="keys" id="keys"></div>
+      </div>
+      <div class="field row">
+        <div>
+          <span class="field-label">Shapes</span>
+          <div class="seg" id="set" role="radiogroup" aria-label="Shape set">
+            <button role="radio" data-v="0">Standard</button>
+            <button role="radio" data-v="1">Alternate</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Position</span>
+          <div class="seg" id="pos" role="radiogroup" aria-label="Position">
+            <button role="radio" data-v="all">All</button>
+            <button role="radio" data-v="0">1</button>
+            <button role="radio" data-v="1">2</button>
+            <button role="radio" data-v="2">3</button>
+            <button role="radio" data-v="3">4</button>
+            <button role="radio" data-v="4">5</button>
+          </div>
+        </div>
+        <button class="play" id="play" type="button" aria-label="Play progression">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="neck-wrap" aria-label="Neck map">
+      <div class="neck-head">
+        <h2 id="neck-title">Neck</h2>
+        <p class="hint" id="neck-hint">Tap a chord to see it on the whole neck.</p>
+      </div>
+      <div class="neck" id="neck"></div>
+    </section>
+
+    <section aria-label="Voicings">
+      <h2 class="sheet-title" id="sheet-title"></h2>
+      <div class="sheet" id="sheet"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
